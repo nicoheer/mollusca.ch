@@ -17,12 +17,21 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.5rem 0;
       box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    /* Bahn über die ganze Breite, auf der die Schnecke kriecht */
+    .bahn {
+      width: 100%;
+      overflow: hidden;
     }
     img {
+      display: block;
       width: min(45vw, 320px);
       height: auto;
+      /* startet rechts ausserhalb, kriecht nach links hinaus, dann von vorn */
+      animation: kriechen 60s linear infinite;
       /* weiche Kanten, damit das Bild nahtlos in den Hintergrund übergeht */
       -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
                           linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
@@ -31,16 +40,26 @@
                   linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
       mask-composite: intersect;
     }
+    @keyframes kriechen {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      img { animation: none; margin: 0 auto; }
+    }
     h1 {
       font-weight: normal;
       font-size: clamp(1.4rem, 4vw, 2.2rem);
       letter-spacing: 0.02em;
       margin: 0;
+      padding: 0 1.5rem;
     }
   </style>
 </head>
 <body>
-  <img src="images/schnecke.webp" alt="Zeichnung einer Schnecke" width="1000" height="660">
+  <div class="bahn">
+    <img src="images/schnecke.webp" alt="Zeichnung einer Schnecke" width="1000" height="660">
+  </div>
   <h1>Hier entsteht etwas Grosses...</h1>
 </body>
 </html>
