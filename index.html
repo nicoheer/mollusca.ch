@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mollusca.ch</title>
+  <meta name="description" content="Hier entsteht etwas grosses...">
+  <meta name="theme-color" content="#3f6f6d">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #3f6f6d;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    img {
+      width: min(90vw, 640px);
+      height: auto;
+      /* weiche Kanten, damit das Bild nahtlos in den Hintergrund übergeht */
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+                          linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+                  linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
+    }
+    h1 {
+      font-weight: normal;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <img src="images/schnecke.webp" alt="Zeichnung einer Schnecke" width="1000" height="660">
+  <h1>Hier entsteht etwas grosses...</h1>
+</body>
+</html>
